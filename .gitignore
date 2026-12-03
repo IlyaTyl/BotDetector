@@ -21,8 +21,9 @@ __pycache__/
 # Environment variables
 .env
 
-# Trained models
-models/
+# Trained models and checkpoints
+models/*
+!models/.gitkeep
 checkpoints/
 
 # Temporary files
