@@ -1,7 +1,9 @@
 import streamlit as st
-import torch
 
-st.set_page_config(page_title="BotDetector", page_icon="🛡️", layout="wide")
+from src.config import DATASET_SIZE, DEVICE, RUBERT_MODEL_NAME
+from src.labels import LABEL_NAMES, NORMAL_LABEL, SUSPICIOUS_LABEL
+
+st.set_page_config(page_title="BotDetector", layout="wide")
 
 st.title("BotDetector")
 st.markdown("### Интеллектуальная система обнаружения накрученной активности и ботов")
@@ -17,15 +19,21 @@ with st.sidebar:
     )
 
     st.divider()
-    st.subheader("Состояние системы")
+    st.subheader("Конфигурация системы")
 
-    if torch.cuda.is_available():
-        device = "CUDA"
-    else:
-        device = "CPU"
+    st.write(f"Устройство: {DEVICE.upper()}")
 
-    st.write(f"Устройство: {device}")
-    st.success("Окружение настроено")
+    dataset_size = f"{DATASET_SIZE:,}".replace(",", " ")
+    st.write(f"Плановый объём датасета: {dataset_size}")
+    st.caption(f"Основная модель: {RUBERT_MODEL_NAME}")
+
+    st.divider()
+    st.subheader("Классы классификации")
+
+    st.write(f"{NORMAL_LABEL} — {LABEL_NAMES[NORMAL_LABEL]}")
+    st.write(f"{SUSPICIOUS_LABEL} — {LABEL_NAMES[SUSPICIOUS_LABEL]}")
+
+    st.info("Модели пока не обучены.")
 
 # Основная часть интерфейса
 st.subheader("Анализ текстовой публикации")
@@ -40,7 +48,7 @@ if st.button("Анализировать", type="primary"):
     if not text.strip():
         st.warning("Введите текст публикации.")
     else:
-        st.info("Модель классификации пока не обучена.")
+        st.info("Модуль классификации находится в разработке.")
 
         symbols_count = len(text)
         words_count = len(text.split())
