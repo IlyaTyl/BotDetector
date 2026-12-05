@@ -1,0 +1,56 @@
+{
+  "method": "cosine similarity of binary hashed character 3-5 grams, L2 normalized",
+  "comparisons": {
+    "validation_vs_train": {
+      "reference_rows": 7000,
+      "query_rows": 1500,
+      "mean_nearest_similarity": 0.474889550447464,
+      "median_nearest_similarity": 0.47313065826892853,
+      "max_nearest_similarity": 0.6165561079978943,
+      "thresholds": {
+        "0.8": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "0.9": {
+          "count": 0,
+          "fraction": 0.0
+        }
+      }
+    },
+    "test_vs_train": {
+      "reference_rows": 7000,
+      "query_rows": 1500,
+      "mean_nearest_similarity": 0.48796662930647533,
+      "median_nearest_similarity": 0.47369518876075745,
+      "max_nearest_similarity": 0.7106265425682068,
+      "thresholds": {
+        "0.8": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "0.9": {
+          "count": 0,
+          "fraction": 0.0
+        }
+      }
+    },
+    "test_vs_validation": {
+      "reference_rows": 1500,
+      "query_rows": 1500,
+      "mean_nearest_similarity": 0.4109446174999078,
+      "median_nearest_similarity": 0.4083097130060196,
+      "max_nearest_similarity": 0.60032719373703,
+      "thresholds": {
+        "0.8": {
+          "count": 0,
+          "fraction": 0.0
+        },
+        "0.9": {
+          "count": 0,
+          "fraction": 0.0
+        }
+      }
+    }
+  }
+}
