@@ -1,4 +1,4 @@
-"""Sparse CPU baseline with word and optional character TF-IDF features."""
+"""Разреженный базовый уровень процессора с поддержкой word и дополнительными функциями TF-IDF для символов."""
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline

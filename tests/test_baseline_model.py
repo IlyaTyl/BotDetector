@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 from scipy.sparse import issparse
+
 from src.baseline_model import build_baseline
 
 TEXTS = ['обычный спокойный отзыв', 'обычный спокойный текст', 'поддержка лайк лайк', 'поддержка лайк актив']

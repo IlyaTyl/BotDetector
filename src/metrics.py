@@ -15,7 +15,7 @@ TARGETS = {'accuracy': TARGET_ACCURACY, 'precision': TARGET_PRECISION,
 
 
 def calculate_metrics(y_true, y_pred):
-    options = dict(pos_label=SUSPICIOUS_LABEL, zero_division=0)
+    options = {'pos_label': SUSPICIOUS_LABEL, 'zero_division': 0}
     return {
         'accuracy': float(accuracy_score(y_true, y_pred)),
         'precision': float(precision_score(y_true, y_pred, **options)),

@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from src.config import REPORTS_DIR, FIGURES_DIR
+from src.config import FIGURES_DIR, REPORTS_DIR
 from src.labels import LABEL_NAMES
 from src.split_dataset import load_splits
 from src.text_features import build_feature_frame, top_words
@@ -45,7 +46,7 @@ def generate_report(train: pd.DataFrame, reports_dir: Path = REPORTS_DIR,
     (reports_dir / "eda.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     features = build_feature_frame(train)
     features.to_csv(reports_dir / "train_text_features.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
-    display = features.assign(**{"Класс": features["label"].map(LABEL_NAMES)})
+    display = features.assign(Класс=features["label"].map(LABEL_NAMES))
     sns.set_theme(style="whitegrid", font="DejaVu Sans")
 
     fig, ax = plt.subplots(figsize=(8, 4))

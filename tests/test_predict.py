@@ -1,7 +1,8 @@
 import joblib
 import pytest
+
 from src.baseline_model import build_baseline
-from src.predict import load_baseline, predict_text, MAX_INPUT_CHARS
+from src.predict import MAX_INPUT_CHARS, load_baseline, predict_text
 
 
 @pytest.fixture

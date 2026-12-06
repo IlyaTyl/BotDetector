@@ -1,7 +1,9 @@
 import json
-import pandas as pd
+
 import joblib
-from src.train_baseline import select_baseline, save_validation_artifacts
+import pandas as pd
+
+from src.train_baseline import save_validation_artifacts, select_baseline
 
 
 def test_selection_and_artifacts(tmp_path):
