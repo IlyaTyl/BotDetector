@@ -1,0 +1,30 @@
+{
+  "train": {
+    "rows": 7000,
+    "min": 14,
+    "max": 28,
+    "mean": 20.348285714285716,
+    "p50": 20.0,
+    "p95": 24.0,
+    "p99": 26.0,
+    "max_length": 64,
+    "would_truncate": 0,
+    "truncation_ratio": 0.0
+  },
+  "validation": {
+    "rows": 1500,
+    "min": 16,
+    "max": 27,
+    "mean": 20.712666666666667,
+    "p50": 20.0,
+    "p95": 25.0,
+    "p99": 26.0,
+    "max_length": 64,
+    "would_truncate": 0,
+    "truncation_ratio": 0.0
+  },
+  "split_hashes": {
+    "train": "c4edb46a814f61c7c6d340e8255083c88271557bdf9be0a8b0ba206d4dbd9dbc",
+    "validation": "c472ec1db3a1dfbd2fe869643e255d8c416b3c78ab05833f80d4a7d0b63c3bfd"
+  }
+}
