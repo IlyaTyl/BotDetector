@@ -1,7 +1,8 @@
 import pandas as pd
 import pytest
 import torch
-from src.rubert_data import RubertDataset, make_loader, summarize_lengths, audit_lengths
+
+from src.rubert_data import RubertDataset, audit_lengths, make_loader, summarize_lengths
 
 
 class FakeTokenizer:

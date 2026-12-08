@@ -1,8 +1,10 @@
 from types import SimpleNamespace
+
 import torch
 from torch import nn
+
 from src.rubert_model import configure_cpu, parameter_counts
-from src.rubert_training import make_optimizer, train_epoch, evaluate_epoch
+from src.rubert_training import evaluate_epoch, make_optimizer, train_epoch
 
 
 class TinyClassifier(nn.Module):
