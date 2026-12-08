@@ -1,0 +1,97 @@
+{
+  "kind": "smoke_only",
+  "settings": {
+    "threads": 16,
+    "batch_size": 8,
+    "train_samples": 64,
+    "val_samples": 32,
+    "max_length": 128,
+    "local_only": true
+  },
+  "torch": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "parameters": {
+    "total": 177854978,
+    "trainable": 177854978
+  },
+  "train": {
+    "loss": 0.686400443315506,
+    "rows": 64,
+    "steps": [
+      {
+        "step": 1,
+        "rows": 8,
+        "loss": 0.6939148902893066,
+        "seconds": 1.0830437999975402
+      },
+      {
+        "step": 2,
+        "rows": 8,
+        "loss": 0.7141753435134888,
+        "seconds": 0.5375070999725722
+      },
+      {
+        "step": 3,
+        "rows": 8,
+        "loss": 0.7096626162528992,
+        "seconds": 0.582129000016721
+      },
+      {
+        "step": 4,
+        "rows": 8,
+        "loss": 0.6866288185119629,
+        "seconds": 0.6301186000055168
+      },
+      {
+        "step": 5,
+        "rows": 8,
+        "loss": 0.6620819568634033,
+        "seconds": 0.5829087999882177
+      },
+      {
+        "step": 6,
+        "rows": 8,
+        "loss": 0.6490380167961121,
+        "seconds": 0.5812738999957219
+      },
+      {
+        "step": 7,
+        "rows": 8,
+        "loss": 0.684883713722229,
+        "seconds": 0.5839897000114433
+      },
+      {
+        "step": 8,
+        "rows": 8,
+        "loss": 0.690818190574646,
+        "seconds": 0.5893280000018422
+      }
+    ]
+  },
+  "validation_subset": {
+    "loss": 0.6681000739336014,
+    "rows": 32,
+    "accuracy": 0.8125,
+    "precision": 0.9166666666666666,
+    "recall": 0.6875,
+    "f1": 0.7857142857142857,
+    "confusion_matrix": [
+      [
+        15,
+        1
+      ],
+      [
+        5,
+        11
+      ]
+    ]
+  },
+  "train_seconds": 5.179245400009677,
+  "validation_seconds": 0.2732747000118252,
+  "estimated_train_epoch_seconds": 510.04519998969045,
+  "estimated_validation_epoch_seconds": 12.809751563054306,
+  "split_hashes": {
+    "train": "c4edb46a814f61c7c6d340e8255083c88271557bdf9be0a8b0ba206d4dbd9dbc",
+    "validation": "c472ec1db3a1dfbd2fe869643e255d8c416b3c78ab05833f80d4a7d0b63c3bfd"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "smoke_only",
+  "settings": {
+    "threads": 8,
+    "batch_size": 8,
+    "train_samples": 64,
+    "val_samples": 32,
+    "max_length": 128,
+    "local_only": false
+  },
+  "torch": "2.15.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "parameters": {
+    "total": 177854978,
+    "trainable": 177854978
+  },
+  "train": {
+    "loss": 0.6863912791013718,
+    "rows": 64,
+    "steps": [
+      {
+        "step": 1,
+        "rows": 8,
+        "loss": 0.6939149498939514,
+        "seconds": 1.3157952000037767
+      },
+      {
+        "step": 2,
+        "rows": 8,
+        "loss": 0.7141753435134888,
+        "seconds": 0.7187487999908626
+      },
+      {
+        "step": 3,
+        "rows": 8,
+        "loss": 0.7096627354621887,
+        "seconds": 0.7642394999857061
+      },
+      {
+        "step": 4,
+        "rows": 8,
+        "loss": 0.686629056930542,
+        "seconds": 0.6555200000002515
+      },
+      {
+        "step": 5,
+        "rows": 8,
+        "loss": 0.6620780229568481,
+        "seconds": 0.6839668999891728
+      },
+      {
+        "step": 6,
+        "rows": 8,
+        "loss": 0.6490203738212585,
+        "seconds": 0.6327744000009261
+      },
+      {
+        "step": 7,
+        "rows": 8,
+        "loss": 0.6848486661911011,
+        "seconds": 0.6742315000155941
+      },
+      {
+        "step": 8,
+        "rows": 8,
+        "loss": 0.6908010840415955,
+        "seconds": 0.7444323000090662
+      }
+    ]
+  },
+  "validation_subset": {
+    "loss": 0.6674176752567291,
+    "rows": 32,
+    "accuracy": 0.8125,
+    "precision": 0.9166666666666666,
+    "recall": 0.6875,
+    "f1": 0.7857142857142857,
+    "confusion_matrix": [
+      [
+        15,
+        1
+      ],
+      [
+        5,
+        11
+      ]
+    ]
+  },
+  "train_seconds": 6.200242299993988,
+  "validation_seconds": 0.3439137999957893,
+  "estimated_train_epoch_seconds": 598.4710374905262,
+  "estimated_validation_epoch_seconds": 16.120959374802624,
+  "split_hashes": {
+    "train": "c4edb46a814f61c7c6d340e8255083c88271557bdf9be0a8b0ba206d4dbd9dbc",
+    "validation": "c472ec1db3a1dfbd2fe869643e255d8c416b3c78ab05833f80d4a7d0b63c3bfd"
+  }
+}
