@@ -1,0 +1,68 @@
+{
+  "model": "DeepPavlov/rubert-base-cased",
+  "scope": "validation",
+  "metadata": {
+    "run_id": "rubert_run1",
+    "model_name": "DeepPavlov/rubert-base-cased",
+    "base_revision": null,
+    "settings": {
+      "epochs": 3,
+      "threads": 16,
+      "batch_size": 8,
+      "max_length": 64,
+      "learning_rate": 2e-05,
+      "warmup_ratio": 0.1,
+      "seed": 42
+    },
+    "total_steps": 2625,
+    "warmup_steps": 263,
+    "torch_version": "2.15.0+cpu",
+    "transformers_version": "5.25.1",
+    "parameters": {
+      "total": 177854978,
+      "trainable": 177854978
+    },
+    "split_hashes": {
+      "train": "c4edb46a814f61c7c6d340e8255083c88271557bdf9be0a8b0ba206d4dbd9dbc",
+      "validation": "c472ec1db3a1dfbd2fe869643e255d8c416b3c78ab05833f80d4a7d0b63c3bfd"
+    }
+  },
+  "selection": "max F1, then accuracy, then earliest epoch",
+  "best_epoch": 1,
+  "best": {
+    "loss": 0.21862877874685607,
+    "rows": 1500,
+    "accuracy": 0.9493333333333334,
+    "precision": 1.0,
+    "recall": 0.8986666666666666,
+    "f1": 0.9466292134831461,
+    "confusion_matrix": [
+      [
+        750,
+        0
+      ],
+      [
+        76,
+        674
+      ]
+    ]
+  },
+  "targets": {
+    "accuracy": 0.85,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8
+  },
+  "target_checks": {
+    "accuracy": true,
+    "precision": true,
+    "recall": true,
+    "f1": true
+  },
+  "model_hashes": {
+    "config.json": "b1a7546096950a2b61de9924d28a76aae81e5c94016028b89c015be54b225aa5",
+    "model.safetensors": "36e83984fa48351bdb275cc513e61a711d164235142e719c39f23432cbaf1d51",
+    "tokenizer.json": "9d6690d3e89cf070ee53ce54c59b4f8a9d242df0122065021c6e3ed6119fa88f",
+    "tokenizer_config.json": "c27efea0abd8dbd28d6ae76a7c50d33e2f20b7b7ef3dc16fe3583f1a954c87d0"
+  }
+}
