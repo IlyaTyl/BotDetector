@@ -67,7 +67,7 @@ def analyze_batch(frame, model_name, resource, progress=None):
             if classes != [0,1]:
                 raise ValueError('Некорректные классы baseline')
             probs = resource.predict_proba(texts)
-            labels = resource.predict(texts)
+            labels = [int(p[1] > p[0]) for p in probs]
             values = [(int(y), float(p[1]), None) for y,p in zip(labels,probs)]
         else:
             import torch
