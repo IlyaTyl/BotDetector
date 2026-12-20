@@ -2,6 +2,7 @@ import streamlit as st
 
 from src.config import FIGURES_DIR, REPORTS_DIR
 from src.metrics import TARGETS
+from src.ui_charts import paired_chart
 from src.ui_common import footer, setup_page
 from src.ui_reports import load_comparison
 
@@ -12,7 +13,7 @@ try:
     if (REPORTS_DIR/'test_evaluation'/'metrics.json').exists() and (REPORTS_DIR/'metrics.json').exists():
         st.caption('При наличии двух форматов отчётов используется reports/test_evaluation/metrics.json.')
     st.dataframe(table.set_index('model')[['accuracy','precision','recall','f1','roc_auc']].style.format('{:.2%}'))
-    st.bar_chart(table.set_index('model')[['accuracy','precision','recall','f1','roc_auc']].T)
+    st.pyplot(paired_chart(table, percentages=True))
     st.subheader('Выполнение целевых показателей')
     checks=table.set_index('model')[list(TARGETS)].copy()
     for k,target in TARGETS.items():
@@ -27,7 +28,7 @@ try:
         p=figs/f'{name}_test_confusion.png'
         if p.is_file(): col.image(str(p))
         else: col.write(name); col.table(data['models'][name]['confusion_matrix'])
-    for filename in ['test_roc.png','test_metrics.png','test_speed.png','test_model_comparison.png','test_inference_time.png']:
+    for filename in ['test_roc.png','test_speed.png','test_inference_time.png']:
         p=figs/filename
         if p.is_file(): st.image(str(p))
 except (OSError,ValueError,TypeError) as e:
