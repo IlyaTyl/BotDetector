@@ -38,9 +38,8 @@ def get_model(name, signature):
 
 
 def setup_page(title):
-    st.set_page_config(page_title=f'{title} | BotDetector',page_icon='🛡️',layout='wide')
     with st.sidebar:
-        st.caption('BotDetector · CPU-only')
+        st.caption('Локальный режим · CPU')
         st.write('Baseline: '+('файл найден' if BASELINE_MODEL_PATH.is_file() else 'нет файла'))
         st.write('RuBERT: '+('манифест найден' if (RUBERT_MODEL_DIR/'training_metadata.json').is_file() else 'нет манифеста'))
         st.caption('Целостность RuBERT проверяется при загрузке.')
