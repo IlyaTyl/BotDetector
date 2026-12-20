@@ -1,0 +1,69 @@
+{
+  "profile": "laptop",
+  "threads": 4,
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "checks": {
+    "baseline": {
+      "load_s": 0.5981308999980683,
+      "loaded_rss_mib": 171.51953125,
+      "first_ms": 10.38449999759905,
+      "single_40": {
+        "median_ms": 0.9992499981308356,
+        "p95_ms": 1.2438000048859976
+      },
+      "batch_size": 4,
+      "batch_100_seconds": [
+        0.01401639999676263,
+        0.014272799999162089,
+        0.014814399997703731
+      ],
+      "texts_per_second": 7006.333726099341,
+      "memory": {
+        "start_mib": 21.5,
+        "end_mib": 174.26953125,
+        "peak_sampled_mib": 174.26953125,
+        "peak_windows_mib": 174.29296875,
+        "min_available_mib": 39718.8046875,
+        "total_ram_mib": 65232.12890625
+      }
+    },
+    "rubert": {
+      "load_s": 3.8098824999979115,
+      "loaded_rss_mib": 1141.92578125,
+      "first_ms": 25.00490000238642,
+      "single_40": {
+        "median_ms": 12.735349999275059,
+        "p95_ms": 13.687600003322586
+      },
+      "batch_size": 4,
+      "batch_100_seconds": [
+        0.7028535999997985,
+        0.6983097999982419,
+        0.7313988999958383
+      ],
+      "texts_per_second": 142.27713993359168,
+      "memory": {
+        "start_mib": 21.51953125,
+        "end_mib": 444.59375,
+        "peak_sampled_mib": 1163.8046875,
+        "peak_windows_mib": 1165.30859375,
+        "min_available_mib": 38696.78125,
+        "total_ram_mib": 65232.12890625
+      }
+    },
+    "ui": {
+      "app_test_first_render_s": 0.7339845999958925,
+      "empty_input_handled": true,
+      "memory": {
+        "start_mib": 21.51171875,
+        "end_mib": 121.94921875,
+        "peak_sampled_mib": 121.94921875,
+        "peak_windows_mib": 122.0078125,
+        "min_available_mib": 39790.5859375,
+        "total_ram_mib": 65232.12890625
+      }
+    }
+  }
+}

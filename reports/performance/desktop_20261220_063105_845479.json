@@ -1,0 +1,33 @@
+{
+  "profile": "desktop",
+  "threads": 4,
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "checks": {
+    "baseline": {
+      "load_s": 0.6045181000008597,
+      "loaded_rss_mib": 172.296875,
+      "first_ms": 11.126699995656963,
+      "single_40": {
+        "median_ms": 0.9547500012558885,
+        "p95_ms": 1.2117000005673617
+      },
+      "batch_size": 4,
+      "batch_100_seconds": [
+        0.014821800003119279,
+        0.014369199998327531,
+        0.013802400004351512
+      ],
+      "texts_per_second": 6959.329678175491,
+      "memory": {
+        "start_mib": 21.5078125,
+        "end_mib": 175.09765625,
+        "peak_sampled_mib": 175.09765625,
+        "peak_windows_mib": 175.12109375,
+        "min_available_mib": 38696.65625,
+        "total_ram_mib": 65232.12890625
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "desktop",
+  "threads": 4,
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "checks": {
+    "ui": {
+      "app_test_first_render_s": 0.8144631999966805,
+      "empty_input_handled": true,
+      "memory": {
+        "start_mib": 21.58203125,
+        "end_mib": 122.3984375,
+        "peak_sampled_mib": 122.3984375,
+        "peak_windows_mib": 122.4609375,
+        "min_available_mib": 39065.7734375,
+        "total_ram_mib": 65232.12890625
+      }
+    }
+  }
+}
