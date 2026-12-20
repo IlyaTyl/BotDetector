@@ -11,6 +11,7 @@ from src.config import (
     VALIDATION_DATA_PATH,
 )
 from src.labels import LABEL_NAMES
+from src.ui_charts import paired_chart
 from src.ui_common import footer, setup_page
 
 setup_page('Набор данных')
@@ -27,7 +28,8 @@ try:
     path=Path(paths[choice]); frame=read_frame(str(path),(path.stat().st_size,path.stat().st_mtime_ns))
     for col,label,n in zip(st.columns(3),['Публикации','Обычные','Подозрительные'],[len(frame),int((frame.label==0).sum()),int((frame.label==1).sum())]):
         col.metric(label,n)
-    st.bar_chart(pd.crosstab(frame.category,frame.label).rename(columns=LABEL_NAMES))
+    counts = pd.crosstab(frame.category, frame.label).rename(columns=LABEL_NAMES)
+    st.pyplot(paired_chart(counts, percentages=False))
     cats=st.multiselect('Тематики',sorted(frame.category.unique()),default=sorted(frame.category.unique()))
     labels=st.multiselect('Классы',[0,1],default=[0,1],format_func=LABEL_NAMES.get)
     query=st.text_input('Поиск по тексту')
