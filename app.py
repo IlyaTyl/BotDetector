@@ -3,12 +3,15 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.config import (DEVICE, DATASET_SIZE, RUBERT_MODEL_NAME, BASELINE_MODEL_PATH,
-                        RUBERT_MODEL_DIR, REPORTS_DIR, INFERENCE_CPU_THREADS)
+from src.config import (
+    BASELINE_MODEL_PATH,
+    DATASET_SIZE,
+    DEVICE,
+    REPORTS_DIR,
+    RUBERT_MODEL_NAME,
+)
 from src.labels import LABEL_NAMES
 from src.predict import MAX_INPUT_CHARS, load_baseline, predict_text
-from src.rubert_artifacts import artifact_signature
-from src.rubert_predict import load_rubert, predict_rubert
 
 st.set_page_config(page_title='BotDetector', page_icon='🛡️', layout='wide')
 
@@ -16,11 +19,6 @@ st.set_page_config(page_title='BotDetector', page_icon='🛡️', layout='wide')
 @st.cache_resource(max_entries=1)
 def get_baseline(path: str, modified_ns: int):
     return load_baseline(Path(path))
-
-
-@st.cache_resource(max_entries=1)
-def get_rubert(path: str, signature: tuple, threads: int):
-    return load_rubert(Path(path), threads)
 
 
 st.title('🛡️ BotDetector')
@@ -35,69 +33,47 @@ with st.sidebar:
     for label, name in LABEL_NAMES.items():
         st.write(f'{label} — {name}')
     if BASELINE_MODEL_PATH.is_file():
-        st.success('Baseline: файл найден')
+        st.success('Baseline доступен')
     else:
         st.warning('Baseline ещё не обучен')
-    if (RUBERT_MODEL_DIR / 'training_metadata.json').is_file():
-        st.success('RuBERT: манифест найден')
-    else:
-        st.warning('RuBERT не экспортирован')
-    st.caption('Целостность RuBERT проверяется при загрузке.')
-    if st.button('Выгрузить RuBERT из кеша'):
-        get_rubert.clear()
-        st.session_state.pop('prediction', None)
-        st.info('Кеш очищен. Память процесса может освобождаться не сразу.')
+    st.caption('RuBERT будет подключён на следующем этапе.')
 
 st.divider()
 st.subheader('Анализ текстовой публикации')
 text = st.text_area('Текст публикации', height=200, max_chars=MAX_INPUT_CHARS,
                     placeholder='Введите текст для анализа...')
 if st.button('Анализировать', type='primary'):
-    st.session_state.pop('prediction', None)
     if not text.strip():
         st.warning('Введите текст публикации.')
+    elif selected == 'RuBERT':
+        st.info('RuBERT пока не обучен. Выбери TF-IDF + Logistic Regression.')
     else:
         try:
-            with st.spinner('Загрузка модели и классификация...'):
-                if selected == 'RuBERT':
-                    signature = artifact_signature(RUBERT_MODEL_DIR)
-                    runtime = get_rubert(str(RUBERT_MODEL_DIR), signature, INFERENCE_CPU_THREADS)
-                    result = predict_rubert(text, runtime)
-                else:
-                    signature = BASELINE_MODEL_PATH.stat().st_mtime_ns
-                    model = get_baseline(str(BASELINE_MODEL_PATH), signature)
-                    result = predict_text(text, model)
-            st.session_state['prediction'] = (selected, text, result)
-        except (OSError, ValueError, RuntimeError, ImportError) as error:
+            model = get_baseline(str(BASELINE_MODEL_PATH), BASELINE_MODEL_PATH.stat().st_mtime_ns)
+            result = predict_text(text, model)
+        except FileNotFoundError:
+            st.error('Модель отсутствует. Выполни python -m src.train_baseline в терминале.')
+        except (ValueError, OSError, ImportError) as error:
             st.error(f'Не удалось выполнить классификацию: {error}')
+        else:
+            if result['label'] == 1:
+                st.warning(result['label_name'])
+            else:
+                st.success(result['label_name'])
+            score = result['suspicious_probability']
+            st.metric('Оценка подозрительного класса', f'{score:.1%}')
+            st.progress(score)
+            st.caption('Оценка модели на синтетических данных; не доказательство того, что автор — бот.')
 
-saved = st.session_state.get('prediction')
-if saved and saved[:2] == (selected, text):
-    result = saved[2]
-    if result['label'] == 1:
-        st.warning(result['label_name'])
-    else:
-        st.success(result['label_name'])
-    score = result['suspicious_probability']
-    st.metric('Оценка подозрительного класса', f'{score:.2%}')
-    st.progress(score)
-    if 'token_count' in result:
-        st.caption(f"Токенов до обрезания: {result['token_count']}; лимит: {result['max_length']}")
-        if result['truncated']:
-            st.warning('Текст обрезан токенизатором. Часть публикации не учитывается моделью.')
-    st.caption('Оценка модели на синтетических данных; не доказательство того, что автор — бот.')
-
-report = REPORTS_DIR / ('rubert_validation.json' if selected == 'RuBERT' else 'baseline_validation.json')
+report = REPORTS_DIR / 'baseline_validation.json'
 if report.is_file():
-    with st.expander(f'Качество {selected} на валидационной выборке'):
+    with st.expander('Качество baseline на валидационной выборке'):
         try:
-            data = json.loads(report.read_text(encoding='utf-8'))
+            metrics = json.loads(report.read_text(encoding='utf-8'))['best']
             for col, key in zip(st.columns(4), ('accuracy', 'precision', 'recall', 'f1')):
-                col.metric(key.upper(), f'{data["best"][key]:.2%}')
-            if selected == 'RuBERT':
-                st.caption(f'Лучшая эпоха: {data["best_epoch"]}')
-            st.caption('Сохранённый отчёт эксперимента на Validation; не итоговая оценка на Test.')
-        except (OSError, ValueError, KeyError, TypeError):
+                col.metric(key.upper(), f'{metrics[key]:.2%}')
+            st.caption('Validation использована для подбора параметров. Это не итоговая оценка на Test.')
+        except (OSError, ValueError, KeyError):
             st.warning('Не удалось прочитать отчёт валидации.')
 
 st.divider()
