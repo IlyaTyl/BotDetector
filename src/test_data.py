@@ -1,10 +1,12 @@
-"""Read and validate the frozen test split and development provenance."""
+"""Прочитать и проверить данные о разделении замороженных тестов и разработки."""
 import hashlib
 from pathlib import Path
+
 import pandas as pd
+
 from src.config import PROCESSED_DATA_DIR
-from src.training_data import load_development_data
 from src.split_dataset import validate_splits
+from src.training_data import load_development_data
 
 
 def load_test_data(directory=PROCESSED_DATA_DIR):
